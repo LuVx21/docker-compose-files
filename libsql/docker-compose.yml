@@ -1,6 +1,6 @@
 services:
   libsql-primary:
-    image: ${GH_CR_NJU}/tursodatabase/libsql-server:latest
+    image: ${GH_CR_P}/tursodatabase/libsql-server:latest
     container_name: libsql-primary
     ports:
       - 8080:8080
@@ -14,7 +14,7 @@ services:
       - SQLD_NODE=primary
 
   libsql-replica:
-    image: ${GH_CR_NJU}/tursodatabase/libsql-server:latest
+    image: ${GH_CR_P}/tursodatabase/libsql-server:latest
     container_name: libsql-replica
     # ports:
     #   - 8081:8080

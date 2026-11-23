@@ -90,8 +90,6 @@ apache/dubbo-admin:latest
 apache/rocketmq:latest
 apachepulsar/pulsar-manager:latest
 apacherocketmq/rocketmq-dashboard:latest
-bitnami/mongodb-sharded:latest
-bitnami/mongodb:latest
 clidey/whodb:latest
 dicedb/dicedb:latest
 dockurr/macos:latest

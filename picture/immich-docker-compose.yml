@@ -11,7 +11,7 @@ name: immich
 
 services:
   immich-server:
-    image: ${GH_CR_NJU}/immich-app/immich-server:${IMMICH_VERSION:-release}
+    image: ${GH_CR_P}/immich-app/immich-server:${IMMICH_VERSION:-release}
     container_name: immich_server
     volumes:
       - $HOME/docker/immich/data:/data
@@ -40,7 +40,7 @@ services:
       disable: false
 
   # immich-machine-learning:
-  #   image: ${GH_CR_NJU}/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}
+  #   image: ${GH_CR_P}/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}
   #   container_name: immich_machine_learning
   #   networks:
   #     - net_common
@@ -62,7 +62,7 @@ services:
   #   restart: always
 
   database:
-    image: ${GH_CR_NJU}/immich-app/postgres:${DB_VERSION}
+    image: ${GH_CR_P}/immich-app/postgres:${DB_VERSION}
     container_name: immich_postgres
     networks:
       - net_common

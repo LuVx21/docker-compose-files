@@ -2,7 +2,7 @@
 
 services:
   documentdb:
-    image: ${GH_CR_NJU}/documentdb/documentdb/documentdb-local:${IMAGE_VERSION}
+    image: ${GH_CR_P}/documentdb/documentdb/documentdb-local:${IMAGE_VERSION}
     container_name: documentdb
     ports:
       - 9712:9712   # pg端口

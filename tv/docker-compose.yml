@@ -1,7 +1,7 @@
 services:
   moontv-core:
-    # image: ${GH_CR_NJU}/moontechlab/lunatv:latest
-    image: ${GH_CR_NJU}/szemeng76/lunatv:latest
+    # image: ${GH_CR_P}/moontechlab/lunatv:latest
+    image: ${GH_CR_P}/szemeng76/lunatv:latest
     container_name: moontv-core
     ports:
       - 53011:3000

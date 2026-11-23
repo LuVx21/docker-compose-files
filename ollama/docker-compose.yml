@@ -14,7 +14,7 @@ services:
 
 # fastgpt
   open-webui:
-    image: ${GH_CR_NJU}/open-webui/open-webui:main
+    image: ${GH_CR_P}/open-webui/open-webui:main
     container_name: open-webui
     ports:
       - 48080:8080
@@ -27,7 +27,7 @@ services:
 
   one-api:
     platform: linux/amd64
-    image: ${GH_CR_NJU}/songquanpeng/one-api
+    image: ${GH_CR_P}/songquanpeng/one-api
     container_name: one-api
     ports:
       - 3000:3000

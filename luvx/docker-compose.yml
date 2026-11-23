@@ -2,7 +2,7 @@
 services:
   golang:
     # image: golang:1.27
-    image: bitnami/golang:1.27
+    image: golang:1.27
     container_name: golang
     networks:
       - net_common

@@ -1,6 +1,6 @@
 services:
   ferretdb:
-    image: ${GH_CR_NJU}/ferretdb/ferretdb:1
+    image: ${GH_CR_P}/ferretdb/ferretdb:1
     container_name: ferretdb-v1
     restart: on-failure
     ports:

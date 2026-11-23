@@ -17,7 +17,7 @@ services:
 
 
   gonavi-web-server:
-    image: ${GH_CR_NJU}/syngnat/gonavi-web-server:latest
+    image: ${GH_CR_P}/syngnat/gonavi-web-server:latest
     container_name: gonavi-web-server
     ports:
       - 34116:34116
