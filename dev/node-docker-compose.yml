@@ -1,0 +1,16 @@
+services:
+  node:
+    image: node:latest
+    container_name: node
+    networks:
+      - net_common
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - TZ=Asia/Shanghai
+    tty: true
+    command: ["sleep", "infinity"]
+
+networks:
+  net_common:
+    external: true

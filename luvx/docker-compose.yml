@@ -1,45 +1,4 @@
-
 services:
-  golang:
-    # image: golang:1.27
-    image: golang:1.27
-    container_name: golang
-    networks:
-      - net_common
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-      - $HOME/go/pkg/mod:/go/pkg/mod # GOPATH
-      - $HOME/go/src:/go/src
-    environment:
-      - TZ=Asia/Shanghai
-    tty: true # Enables debugging capabilities when attached to this container.
-    command: ["sleep", "infinity"] # To keep the container running
-    # command: ["tail", "-f", "/dev/null"] # To keep the container running
-
-  rust:
-    image: rust:1-slim
-    container_name: rust
-    networks:
-      - net_common
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    environment:
-      - TZ=Asia/Shanghai
-    tty: true
-    command: ["sleep", "infinity"]
-
-  node:
-    image: node:latest
-    container_name: node
-    networks:
-      - net_common
-    volumes:
-      - /var/run/docker.sock:/var/run/docker.sock
-    environment:
-      - TZ=Asia/Shanghai
-    tty: true
-    command: ["sleep", "infinity"]
-
   vscode:
     image: luvx/vscode:latest
     # build:

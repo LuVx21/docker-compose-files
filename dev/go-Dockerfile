@@ -1,0 +1,31 @@
+FROM golang:1-trixie
+
+# ===================================system↓===================================
+
+
+
+
+# ===================================system↑===================================
+
+
+
+# ===================================install↓===================================
+
+
+
+
+
+# ===================================install↑===================================
+
+
+
+RUN mkdir -p /run/sshd /root/.ssh && \
+    chmod 700 /root/.ssh && \
+    sed -i 's/#PasswordAuthentication yes/PasswordAuthentication no/' /etc/ssh/sshd_config
+
+COPY go-entrypoint.sh /entrypoint.sh
+RUN chmod +x /entrypoint.sh
+
+WORKDIR /app
+ENTRYPOINT ["/entrypoint.sh"]
+CMD ["sleep", "infinity"]

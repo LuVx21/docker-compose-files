@@ -27,7 +27,7 @@ nextcloud:latest
 nginx:{latest,{,1-}{alpine,trixie}}
 node:{latest,26-alpine,26{,-trixie{,-slim}}}
 photoprism/photoprism:latest
-postgres:{latest,{14,15,16,17,18}{,-alpine,-trixie}}
+postgres:{latest,{17,18,19}{,-alpine,-trixie}}
 provectuslabs/kafka-ui:latest
 python:{latest,3-alpine,3{,-slim}{,-trixie}}
 quay.io/skopeo/stable:latest

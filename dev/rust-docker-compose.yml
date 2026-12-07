@@ -1,0 +1,28 @@
+services:
+  rust-dev:
+    build:
+      dockerfile: rust-Dockerfile
+    networks:
+      - net_common
+    init: true                    # 建议开启，正确处理信号
+    tty: true
+    stdin_open: true
+    working_dir: /app
+    volumes:
+      - ${PWD}:/app
+      - $HOME/docker/dev/rust/cargo-registry:/usr/local/cargo/registry
+      # 🔑 持久化容器 SSH 主机密钥（必须）
+      - $HOME/.ssh/id_rsa:/etc/ssh/id_rsa:ro
+      - $HOME/.ssh/id_rsa.pub:/etc/ssh/id_rsa.pub:ro
+      # 🔑 挂载你的客户端公钥（必须）
+      - $HOME/.ssh/id_rsa.pub:/root/.ssh/authorized_keys:ro
+    environment:
+      - CARGO_TARGET_DIR=/app/target
+      - RUST_BACKTRACE=1               # 开发时方便调试
+      - TZ=Asia/Shanghai
+    # command: ["cargo", "run"]
+    # command: ["cargo", "watch", "-x", "run"] #自动重编译运行
+
+networks:
+  net_common:
+    external: true

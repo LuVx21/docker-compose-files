@@ -1,0 +1,20 @@
+services:
+  golang-dev:
+    build:
+      dockerfile: go-Dockerfile
+    networks:
+      - net_common
+    init: true
+    tty: true
+    stdin_open: true
+    working_dir: /app
+    volumes:
+      - ${PWD}:/app
+      - $HOME/go/pkg/mod:/go/pkg/mod
+      - $HOME/go/src:/go/src
+    environment:
+      - TZ=Asia/Shanghai
+
+networks:
+  net_common:
+    external: true
