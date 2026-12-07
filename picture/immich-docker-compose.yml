@@ -39,18 +39,18 @@ services:
     healthcheck:
       disable: false
 
-  # immich-machine-learning:
-  #   image: ${GH_CR_P}/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}
-  #   container_name: immich_machine_learning
-  #   networks:
-  #     - net_common
-  #   volumes:
-  #     - $HOME/docker/immich/ml:/cache
-  #   env_file:
-  #     - .env
-  #   restart: always
-  #   healthcheck:
-  #     disable: false
+  immich-machine-learning:
+    image: ${GH_CR_P}/immich-app/immich-machine-learning:${IMMICH_VERSION:-release}
+    container_name: immich_machine_learning
+    networks:
+      - net_common
+    volumes:
+      - $HOME/docker/immich/ml:/cache
+    env_file:
+      - .env
+    restart: always
+    healthcheck:
+      disable: false
 
   # redis:
   #   image: docker.io/valkey/valkey:9
@@ -61,25 +61,25 @@ services:
   #     test: redis-cli ping || exit 1
   #   restart: always
 
-  database:
-    image: ${GH_CR_P}/immich-app/postgres:${DB_VERSION}
-    container_name: immich_postgres
-    networks:
-      - net_common
-    env_file:
-      - .env
-    environment:
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_USER: postgres
-      POSTGRES_DB: immich
-      POSTGRES_INITDB_ARGS: '--data-checksums'
-      IGNORE_DATABASE_FSTYPE: true
-    volumes:
-      - $HOME/docker/postgresql18:/var/lib/postgresql
-    shm_size: 128mb
-    restart: always
-    healthcheck:
-      disable: false
+  # database:
+  #   image: ${GH_CR_P}/immich-app/postgres:${DB_VERSION}
+  #   container_name: immich_postgres
+  #   networks:
+  #     - net_common
+  #   env_file:
+  #     - .env
+  #   environment:
+  #     POSTGRES_PASSWORD: postgres
+  #     POSTGRES_USER: postgres
+  #     POSTGRES_DB: immich
+  #     POSTGRES_INITDB_ARGS: '--data-checksums'
+  #     IGNORE_DATABASE_FSTYPE: true
+  #   volumes:
+  #     - $HOME/docker/postgresql18:/var/lib/postgresql
+  #   shm_size: 128mb
+  #   restart: always
+  #   healthcheck:
+  #     disable: false
 
 networks:
   net_common:

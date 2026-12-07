@@ -14,7 +14,7 @@ services:
       POSTGRES_USER: ${POSTGRES_USER:-postgres}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
       POSTGRES_DB: ${POSTGRES_DB:-boot}
-      POSTGRES_INITDB_ARGS: '--data-checksums --data-checksums --encoding=UTF8 --locale=C'
+      POSTGRES_INITDB_ARGS: '--data-checksums --encoding=UTF8 --locale=C'
       IGNORE_DATABASE_FSTYPE: true
       TZ: Asia/Shanghai
       PGTZ: Asia/Shanghai
